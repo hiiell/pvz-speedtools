@@ -1,0 +1,3 @@
+[build]
+# Plants vs. Zombies: GOTY is a 32-bit (x86) process, so the DLL must be x86 too.
+target = "i686-pc-windows-msvc"

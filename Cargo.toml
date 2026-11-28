@@ -1,0 +1,36 @@
+[package]
+name = "pvz_speedhack"
+version = "0.1.0"
+edition = "2021"
+description = "External speed modifier for Plants vs. Zombies: GOTY (x86) via Windows timer API hooking"
+license = "MIT"
+
+[lib]
+name = "pvz_speedhack"
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "injector"
+path = "src/bin/injector.rs"
+
+[dependencies]
+# 0.4 alpha uses the pure-Rust iced-x86 disassembler (0.3 builds libudis86 with cl.exe).
+retour = "=0.4.0-alpha.4"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Media",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Performance",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"

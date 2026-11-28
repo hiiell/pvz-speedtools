@@ -1,0 +1,17 @@
+/target/
+
+# DLL/exe copies kept outside target/ for injection tests
+*.dll
+*.exe
+*.pdb
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Windows shell leftovers
+Thumbs.db
+Desktop.ini
+
+# Cargo.lock is intentionally tracked: this crate builds executables.
